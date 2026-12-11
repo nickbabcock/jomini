@@ -364,7 +364,7 @@ Deno is currently supported through their npm specifier. Jomini requires `--allo
 ```ts
 import { Jomini } from "npm:jomini@0.8.0";
 
-const data = await Deno.readAll(Deno.stdin);
+const data = new Uint8Array(await new Response(Deno.stdin.readable).arrayBuffer());
 const parser = await Jomini.initialize();
 const out = parser.parseText(
   data,
